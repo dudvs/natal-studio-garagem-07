@@ -1,0 +1,479 @@
+
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Comic Sans MS", cursive;
+    background-color: #fffaf5;
+    color: #333;
+}
+
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+.cabecalho {
+    background-color: #a51f32;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cabecalho h2 {
+    color: white;
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+
+/* =====================================
+   APRESENTAÇÃO DE NATAL
+===================================== */
+
+.hero {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("./imagens/Sala.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    text-align: center;
+
+    padding: 60px 20px 80px;
+    min-height: 500px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Logo */
+
+.logo-studio {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: contain;
+    margin-bottom: 25px;
+}
+
+
+/* Subtítulo */
+
+.hero .subtitulo {
+    color: white;
+    font-size: 15px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+
+/* Feliz Natal */
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 80px);
+    margin-bottom: 25px;
+    color: #e8c36a;
+}
+
+.hero h1 span {
+    color: #e8c36a;
+}
+
+
+/* Mensagem */
+
+.hero .mensagem {
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-size: 17px;
+    color: white;
+}
+
+
+/* Assinatura */
+
+.hero .assinatura {
+    margin-top: 30px;
+    color: #e8c36a;
+    font-style: italic;
+}
+
+
+/* =====================================
+   BOTÃO DA MÁGICA
+===================================== */
+
+.botao-magia {
+    display: inline-block;
+
+    margin-top: 35px;
+    padding: 16px 28px;
+
+    background: linear-gradient(
+        135deg,
+        #e8c36a,
+        #bd9137
+    );
+
+    color: #761524;
+    border: 2px solid #f5dfa0;
+    border-radius: 40px;
+
+    font-family: "Comic Sans MS", cursive;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-magia:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px rgba(232, 195, 106, 0.6);
+}
+
+
+/* =====================================
+   RODAPÉ
+===================================== */
+
+footer {
+    background-color: #761524;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   TELA DA ANIMAÇÃO
+===================================== */
+
+.tela-magica {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: #080b12;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.tela-magica[hidden] {
+    display: none;
+}
+
+
+/* Canvas */
+
+#cenaPixels {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =====================================
+   MENSAGEM FINAL
+===================================== */
+
+.mensagem-final {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 650px);
+    padding: 35px 20px;
+
+    text-align: center;
+    color: white;
+
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(232, 195, 106, 0.5);
+    border-radius: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 1s,
+        transform 1s,
+        visibility 1s;
+}
+
+.mensagem-final.aparecer {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.texto-pequeno {
+    color: #e8c36a;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.mensagem-final h2 {
+    color: #e8c36a;
+    font-size: clamp(38px, 8vw, 65px);
+    margin: 15px 0;
+}
+
+.mensagem-final h3 {
+    color: white;
+    font-size: clamp(18px, 4vw, 27px);
+    margin-bottom: 20px;
+}
+
+.mensagem-final p {
+    line-height: 1.8;
+}
+
+.assinatura-final {
+    color: #e8c36a;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+
+/* Botão repetir */
+
+.botao-repetir {
+    margin-top: 25px;
+    padding: 12px 22px;
+
+    background: #a51f32;
+    color: white;
+
+    border: none;
+    border-radius: 25px;
+
+    font-family: "Comic Sans MS", cursive;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   BOTÃO FECHAR
+===================================== */
+
+.fechar-magia {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 5;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid white;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+
+/* =====================================
+   PAPAI NOEL - PERSONAGEM 16 BITS
+===================================== */
+
+
+/* =====================================
+   EXPERIÊNCIA DE NATAL EM VÍDEO
+===================================== */
+
+.tela-magica {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: #080b12;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.tela-magica[hidden] {
+    display: none;
+}
+
+
+/* VÍDEO */
+
+#videoNatal {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: #080b12;
+}
+
+
+/* MENSAGEM FINAL */
+
+.mensagem-final {
+    position: absolute;
+    z-index: 3;
+
+    width: min(90%, 650px);
+    padding: 35px 20px;
+
+    text-align: center;
+    color: white;
+
+    background: rgba(0, 0, 0, 0.82);
+
+    border: 1px solid rgba(232, 195, 106, 0.6);
+    border-radius: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 1s,
+        transform 1s,
+        visibility 1s;
+}
+
+.mensagem-final.aparecer {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.texto-pequeno {
+    color: #e8c36a;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.mensagem-final h2 {
+    color: #e8c36a;
+    font-size: clamp(38px, 8vw, 65px);
+    margin: 15px 0;
+}
+
+.mensagem-final h3 {
+    color: white;
+    font-size: clamp(18px, 4vw, 27px);
+    margin-bottom: 20px;
+}
+
+.mensagem-final p {
+    line-height: 1.8;
+}
+
+.assinatura-final {
+    color: #e8c36a;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+
+/* BOTÃO REVIVER */
+
+.botao-repetir {
+    margin-top: 25px;
+    padding: 13px 24px;
+
+    background: #a51f32;
+    color: white;
+
+    border: 1px solid #e8c36a;
+    border-radius: 25px;
+
+    font-family: "Comic Sans MS", cursive;
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-repetir:hover {
+    background: #7c1525;
+    transform: scale(1.05);
+}
+
+
+/* BOTÃO FECHAR */
+
+.fechar-magia {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 5;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid white;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .mensagem-final {
+        padding: 25px 18px;
+    }
+
+    .fechar-magia {
+        top: 12px;
+        right: 12px;
+    }
+
+}
+
